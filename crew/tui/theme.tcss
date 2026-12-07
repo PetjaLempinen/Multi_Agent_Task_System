@@ -1,0 +1,276 @@
+/* crew dashboard. Uses the active Textual theme's variables ($primary, $panel, ...). */
+
+Screen {
+    layout: vertical;
+    background: $background;
+}
+
+#main {
+    height: 1fr;
+}
+
+/* ---- panels --------------------------------------------------------------- */
+
+ChatPanel, BoardPanel, #agents, ActivityLog {
+    border: round $surface-lighten-2;
+    border-title-color: $text-muted;
+    border-title-style: bold;
+    border-title-align: left;
+    padding: 0 1;
+    background: $background;
+}
+
+ChatPanel:focus-within, BoardPanel:focus-within, ActivityLog:focus-within {
+    border: round $primary 70%;
+    border-title-color: $primary;
+}
+
+ChatPanel {
+    width: 36%;
+    min-width: 34;
+}
+
+BoardPanel {
+    width: 1fr;
+}
+
+#agents {
+    width: 34;
+    padding: 0 1;
+}
+
+/* ---- chat ------------------------------------------------------------------ */
+
+#chat-header {
+    height: auto;
+    color: $text-muted;
+}
+
+#chat-log {
+    height: 1fr;
+    scrollbar-size-vertical: 1;
+}
+
+.chat-msg {
+    margin: 0 0 1 0;
+    padding: 0 1;
+}
+
+.from-user {
+    background: $boost;
+    border-left: outer $success 60%;
+}
+
+.from-planner {
+    border-left: outer $accent 60%;
+}
+
+.from-planner.error {
+    border-left: thick $error;
+}
+
+.from-system {
+    color: $text-muted;
+}
+
+#chat-input {
+    height: 4;
+    border: round $surface-lighten-2;
+    background: $surface;
+}
+
+#chat-input:focus {
+    border: round $primary;
+}
+
+/* ---- board ----------------------------------------------------------------- */
+
+#board-counts {
+    height: auto;
+    margin: 0 0 1 0;
+}
+
+#task-table {
+    background: $background;
+}
+
+#task-table > .datatable--header {
+    background: $background;
+    color: $text-muted;
+    text-style: none;
+}
+
+#task-table {
+    height: 1fr;
+    min-height: 4;
+}
+
+#task-detail-scroll {
+    height: 45%;
+    min-height: 5;
+    border-top: solid $surface-lighten-1;
+    padding-top: 0;
+}
+
+/* ---- agent cards ----------------------------------------------------------- */
+
+.agent-card {
+    height: auto;
+    padding: 0 1;
+    margin: 1 0 0 0;
+    background: $surface;
+}
+
+.agent-card.-active {
+    background: $boost;
+}
+
+.agent-card.-waiting {
+    background: $warning 15%;
+}
+
+.agent-card.-error {
+    background: $error 15%;
+}
+
+/* ---- activity log + status ------------------------------------------------- */
+
+ActivityLog {
+    height: 9;
+}
+
+#log-filter {
+    display: none;
+    height: 1;
+    border: none;
+    padding: 0 1;
+}
+
+ActivityLog.-filtering #log-filter {
+    display: block;
+}
+
+#log {
+    height: 1fr;
+    background: $background;
+    scrollbar-size-vertical: 1;
+    scrollbar-size-horizontal: 0;
+}
+
+#chat-log, #task-detail-scroll, #agents {
+    scrollbar-size-vertical: 1;
+    scrollbar-size-horizontal: 0;
+}
+
+HeroBar {
+    height: 1;
+    background: $surface;
+}
+
+#celebrate-box {
+    width: 84;
+    max-width: 95%;
+    height: auto;
+    background: $background;
+    border: heavy #f9e2af;
+    padding: 0 1;
+}
+
+#celebrate-banner, #celebrate-body, #confetti-top, #confetti-bottom {
+    width: 100%;
+    height: auto;
+    content-align: center middle;
+}
+
+#celebrate-banner {
+    margin: 1 0;
+}
+
+#trophy-box {
+    width: 86;
+    border: heavy #f9e2af;
+}
+
+#trophy-banner {
+    width: 100%;
+    content-align: center middle;
+    margin-bottom: 1;
+}
+
+StatusBar {
+    height: 1;
+    background: $surface;
+    color: $text;
+}
+
+/* ---- dialogs --------------------------------------------------------------- */
+
+.dialog {
+    width: 90%;
+    max-width: 140;
+    height: auto;
+    max-height: 90%;
+    border: thick $primary;
+    background: $surface;
+    padding: 1 2;
+}
+
+#diff-box {
+    height: 90%;
+}
+
+#diff-log {
+    height: 1fr;
+}
+
+#approval-list {
+    height: auto;
+    max-height: 20;
+    margin: 1 0;
+}
+
+#confirm-box {
+    width: 60;
+}
+
+#confirm-buttons {
+    height: auto;
+    margin-top: 1;
+    align: center middle;
+}
+
+#confirm-buttons Button {
+    margin: 0 2;
+}
+
+ModalScreen {
+    align: center middle;
+}
+
+/* ---- responsive: narrow terminals show one pane at a time ------------------ */
+
+Screen.-narrow ChatPanel, Screen.-narrow BoardPanel, Screen.-narrow #agents {
+    display: none;
+    width: 1fr;
+    min-width: 0;
+}
+
+Screen.-narrow.pane-chat ChatPanel { display: block; }
+Screen.-narrow.pane-board BoardPanel { display: block; }
+Screen.-narrow.pane-agents #agents { display: block; }
+
+Screen.-narrow ActivityLog {
+    height: 6;
+}
+
+Screen.-short ActivityLog {
+    height: 5;
+}
+
+Screen.-short #task-detail-scroll {
+    height: 35%;
+}
+
+Screen.-short #chat-input {
+    height: 3;
+}

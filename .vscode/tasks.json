@@ -1,0 +1,53 @@
+{
+  // crew tasks: Terminal > Run Task... (or Ctrl+Shift+P > "Tasks: Run Task").
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "crew: open UI",
+      "detail": "Start the crew TUI (starts the daemon if needed). q leaves the UI; the daemon keeps working.",
+      "type": "shell",
+      "command": "crew",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "dedicated", "focus": true, "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "crew: new job in this folder",
+      "detail": "Open the UI with a new job whose workspace is the current VS Code folder.",
+      "type": "shell",
+      "command": "crew new \"${workspaceFolder}\"",
+      "presentation": { "reveal": "always", "panel": "dedicated", "focus": true, "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "crew: status",
+      "type": "shell",
+      "command": "crew status",
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "crew: follow logs",
+      "type": "shell",
+      "command": "crew logs --follow",
+      "isBackground": true,
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "problemMatcher": []
+    },
+    {
+      "label": "crew: doctor",
+      "type": "shell",
+      "command": "crew doctor",
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "crew dev: tests + lint + types",
+      "type": "shell",
+      "command": "uv run pytest -q; uv run ruff check crew tests; uv run mypy crew",
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    }
+  ]
+}

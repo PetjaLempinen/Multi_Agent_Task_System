@@ -1,0 +1,75 @@
+# crew configuration.
+# Global copy: ~/.crew/crew.config.yaml (created on first run from this file).
+# A workspace may override any key with its own crew.config.yaml.
+
+# Auth: "subscription" runs every agent through your own Claude Code login
+# (Claude Pro/Max). crew removes API-key variables from the agents' environment
+# so nothing can bill an API account, and it never uses `--bare` mode.
+auth: subscription
+
+agents:
+  planner:
+    model: opus            # alias -> latest Opus on your plan (claude-opus-5-5)
+    fallback_model: sonnet # used if Opus is unavailable or overloaded
+    effort: high           # Opus 5.5 defaults to medium; planning deserves high
+    max_turns: 40
+    prompt_mode: lean      # lean = our prompt only (saves quota)
+  operator:
+    model: haiku           # fast + cheap on quota (claude-haiku-5-5)
+    fallback_model: null
+    effort: low            # QA reviews raise this to review_effort below
+    review_effort: medium
+    max_turns: 30
+    prompt_mode: lean
+  engineer:
+    model: sonnet          # strong coding model (claude-sonnet-5-5)
+    fallback_model: haiku
+    effort: high
+    max_turns: 80
+    prompt_mode: claude_code   # Claude Code's coding prompt + ours appended
+
+scheduler:
+  max_parallel_engineers: 1   # Pro limits are shared by all agents; raise on Max
+  max_parallel_operators: 1
+  max_attempts: 3
+  backoff_base_s: 15
+  backoff_max_s: 600
+  task_timeout_s: 2400
+  stuck_after_s: 900          # no agent event for this long -> treated as stuck
+
+# Budgets are API-equivalent USD estimates. On a subscription nothing is billed;
+# these caps exist to stop a runaway job from burning your 5-hour/weekly limits.
+budget:
+  per_task_usd: 3.0
+  per_job_usd: 15.0
+  per_day_usd: 30.0
+
+workspaces:
+  root: ~/crew-workspaces
+
+permissions:
+  # Hosts that need no approval for WebFetch / curl / package installs.
+  network_allowlist:
+    - docs.python.org
+    - pypi.org
+    - files.pythonhosted.org
+    - registry.npmjs.org
+    - www.npmjs.com
+    - docs.astral.sh
+    - github.com
+    - raw.githubusercontent.com
+    - learn.microsoft.com
+    - developer.mozilla.org
+    - code.claude.com
+    - platform.claude.com
+    - readthedocs.io
+    - readthedocs.org
+  # Extra glob patterns of files agents may never read or write.
+  extra_secret_globs: []
+
+notifications:
+  toast: true
+
+daemon:
+  host: 127.0.0.1
+  port: 0   # 0 = pick a free port; written to ~/.crew/daemon.json

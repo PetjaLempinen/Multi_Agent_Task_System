@@ -1,0 +1,14 @@
+{
+  "//": "Paste this object into the \"profiles\".\"list\" array of Windows Terminal settings.json (Ctrl+Shift+, in Windows Terminal). Generate your own GUID with: [guid]::NewGuid() in PowerShell.",
+  "guid": "{6f1c3a52-6a0e-4c2b-9a51-3c7e2b8d0c11}",
+  "name": "crew",
+  "commandline": "%USERPROFILE%\\.local\\bin\\crew.exe",
+  "startingDirectory": "%USERPROFILE%",
+  "icon": "👥",
+  "colorScheme": "One Half Dark",
+  "font": { "face": "Cascadia Mono", "size": 11 },
+  "closeOnExit": "graceful",
+  "suppressApplicationTitle": true,
+  "tabTitle": "crew",
+  "antialiasingMode": "cleartype"
+}
